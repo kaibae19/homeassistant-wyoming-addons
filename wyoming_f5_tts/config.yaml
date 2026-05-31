@@ -1,0 +1,26 @@
+name: Wyoming F5-TTS Bridge
+version: "0.1.0"
+slug: wyoming_f5_tts
+description: Wyoming TTS bridge to an F5-TTS voice-clone HTTP server
+url: https://github.com/kaibae19/homeassistant-wyoming-addons/tree/main/wyoming_f5_tts
+arch:
+  - aarch64
+  - amd64
+  - armv7
+init: false
+startup: services
+boot: auto
+ports:
+  "10220/tcp": 10220
+ports_description:
+  "10220/tcp": Wyoming TTS endpoint — add this as a Wyoming Protocol integration in HA
+options:
+  f5_url: http://homeassistant.local:8881
+  default_voice: ""
+  f5_timeout: 60
+  log_level: INFO
+schema:
+  f5_url: str
+  default_voice: str?
+  f5_timeout: int
+  log_level: list(DEBUG|INFO|WARNING|ERROR)

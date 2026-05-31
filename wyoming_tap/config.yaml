@@ -1,0 +1,30 @@
+name: Wyoming Tap
+version: "0.1.0"
+slug: wyoming_tap
+description: Transparent Wyoming pass-through that records every TTS/STT audio stream to disk
+url: https://github.com/kaibae19/homeassistant-wyoming-addons/tree/main/wyoming_tap
+arch:
+  - aarch64
+  - amd64
+  - armv7
+init: false
+startup: services
+boot: auto
+ports:
+  "10211/tcp": 10211
+ports_description:
+  "10211/tcp": Listen port — point HA here; the tap forwards to the upstream engine
+map:
+  - media:rw
+options:
+  upstream_host: core-piper
+  upstream_port: 10200
+  save_dir: /media/wyoming-tap
+  keep_days: 7
+  log_level: INFO
+schema:
+  upstream_host: str
+  upstream_port: port
+  save_dir: str
+  keep_days: int
+  log_level: list(DEBUG|INFO|WARNING|ERROR)
